@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>待办事项应用</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>我的待办事项</h1>
+        </header>
+        
+        <main>
+            <!-- 添加新任务 -->
+            <section class="add-task-section">
+                <form id="todo-form" class="todo-form">
+                    <input type="text" id="todo-input" placeholder="输入新的待办事项..." required>
+                    <button type="submit" class="add-btn">添加</button>
+                </form>
+            </section>
+            
+            <!-- 过滤选项 -->
+            <section class="filter-section">
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-filter="all">全部</button>
+                    <button class="filter-btn" data-filter="active">待完成</button>
+                    <button class="filter-btn" data-filter="completed">已完成</button>
+                </div>
+            </section>
+            
+            <!-- 待办事项列表 -->
+            <section class="todos-section">
+                <ul id="todo-list" class="todo-list">
+                    <!-- 动态生成的待办事项将在这里显示 -->
+                </ul>
+                
+                <!-- 空状态提示 -->
+                <div id="empty-state" class="empty-state">
+                    <p>暂无待办事项，添加一个开始吧！</p>
+                </div>
+            </section>
+            
+            <!-- 统计信息 -->
+            <section class="stats-section">
+                <div class="stats">
+                    <span id="total-count">总计: 0</span>
+                    <span id="active-count">待完成: 0</span>
+                    <span id="completed-count">已完成: 0</span>
+                </div>
+                <button id="clear-completed" class="clear-btn">清除已完成</button>
+            </section>
+        </main>
+    </div>
+    
+    <script src="js/storage.js"></script>
+    <script src="js/todo.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

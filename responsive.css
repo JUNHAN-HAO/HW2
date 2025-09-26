@@ -1,0 +1,237 @@
+/* 响应式设计 */
+
+/* 平板设备 */
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+    
+    .container {
+        margin: 0;
+        border-radius: 0;
+        min-height: 100vh;
+    }
+    
+    header {
+        padding: 20px 15px;
+    }
+    
+    header h1 {
+        font-size: 1.5rem;
+    }
+    
+    main {
+        padding: 20px 15px;
+    }
+    
+    .todo-form {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .add-btn {
+        width: 100%;
+        padding: 15px;
+    }
+    
+    .filter-buttons {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+    
+    .filter-btn {
+        flex: 1;
+        min-width: 80px;
+        text-align: center;
+    }
+    
+    .todo-item {
+        padding: 12px;
+        gap: 10px;
+    }
+    
+    .todo-text {
+        font-size: 15px;
+    }
+    
+    .stats-section {
+        flex-direction: column;
+        gap: 15px;
+        align-items: stretch;
+    }
+    
+    .stats {
+        justify-content: center;
+        gap: 15px;
+    }
+    
+    .clear-btn {
+        width: 100%;
+        padding: 12px;
+    }
+}
+
+/* 手机设备 */
+@media (max-width: 480px) {
+    header h1 {
+        font-size: 1.3rem;
+    }
+    
+    main {
+        padding: 15px 10px;
+    }
+    
+    #todo-input {
+        font-size: 16px; /* 防止iOS缩放 */
+        padding: 15px;
+    }
+    
+    .add-btn {
+        padding: 15px;
+        font-size: 16px;
+    }
+    
+    .filter-buttons {
+        gap: 5px;
+    }
+    
+    .filter-btn {
+        padding: 10px 12px;
+        font-size: 13px;
+        border-radius: 15px;
+    }
+    
+    .todo-item {
+        padding: 10px;
+        gap: 8px;
+    }
+    
+    .todo-text {
+        font-size: 14px;
+    }
+    
+    .delete-btn {
+        width: 30px;
+        height: 30px;
+        font-size: 16px;
+    }
+    
+    .stats {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+    
+    .stats span {
+        display: block;
+        padding: 5px 0;
+    }
+    
+    .empty-state p {
+        font-size: 16px;
+    }
+}
+
+/* 大屏幕优化 */
+@media (min-width: 1200px) {
+    .container {
+        max-width: 700px;
+    }
+    
+    header h1 {
+        font-size: 2.5rem;
+    }
+    
+    main {
+        padding: 40px 30px;
+    }
+    
+    .todo-item {
+        padding: 20px;
+        font-size: 17px;
+    }
+    
+    .todo-text {
+        font-size: 17px;
+    }
+}
+
+/* 高分辨率屏幕优化 */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+    .todo-checkbox.checked::after {
+        font-size: 12px;
+    }
+}
+
+/* 深色模式支持 */
+@media (prefers-color-scheme: dark) {
+    body {
+        background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+    }
+    
+    .container {
+        background: #2c3e50;
+        color: #ecf0f1;
+    }
+    
+    #todo-input {
+        background: #34495e;
+        border-color: #4a6741;
+        color: #ecf0f1;
+    }
+    
+    #todo-input:focus {
+        border-color: #3498db;
+    }
+    
+    .filter-btn {
+        background: #34495e;
+        border-color: #4a6741;
+        color: #ecf0f1;
+    }
+    
+    .filter-btn:hover {
+        border-color: #3498db;
+        color: #3498db;
+    }
+    
+    .filter-btn.active {
+        background: #3498db;
+        border-color: #3498db;
+    }
+    
+    .todo-item {
+        background: #34495e;
+        color: #ecf0f1;
+    }
+    
+    .todo-item:hover {
+        background: #3d566e;
+    }
+    
+    .todo-item.completed {
+        background: #2d4a2d;
+    }
+    
+    .todo-checkbox {
+        border-color: #4a6741;
+        background: #34495e;
+    }
+    
+    .stats-section {
+        border-color: #4a6741;
+    }
+    
+    .stats {
+        color: #bdc3c7;
+    }
+}
+
+/* 减少动画（可访问性） */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
